@@ -6,7 +6,7 @@ Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/)
 
 ---
 
-## [Non publié] - Installation desktop depuis la landing page
+## [1.2.3] - 2026-12-12 — Installation desktop en une commande
 
 - Landing page : nouvelle section « Ordinateur » (`#desktop`, `LandingDesktop.tsx`, FR/EN) avec les commandes d'installation à copier et les liens vers la dernière release.
 - `public/install.sh` (`curl -fsSL https://nrbcor.swinux.ch/install.sh | sh`) : détecte Linux/macOS (et Windows sous Git Bash), télécharge le binaire de la dernière release et l'installe (.deb via apt, AppImage dans `~/.local/bin`, NRBCOR.app dans Applications).

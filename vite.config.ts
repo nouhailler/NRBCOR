@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import path from 'path';
 import {defineConfig, type Plugin} from 'vite';
 
-const APP_VERSION = process.env.npm_package_version || '1.2.2';
+const APP_VERSION = process.env.npm_package_version || '1.2.3';
 
 /**
  * Génère dist/version.json à chaque build (lu par updateService pour afficher
