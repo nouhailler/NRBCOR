@@ -6,6 +6,10 @@ Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/)
 
 ---
 
+## [1.2.2] - 2026-12-12
+
+- L'interface affiche la version réelle de l'application (`APP_VERSION`) au lieu de « 1.2.0 » écrit en dur.
+
 ## [1.2.1] - 2026-12-12
 
 - Application de bureau : le `.dmg` macOS est désormais universel (Intel + Apple Silicon). Celui de la v1.2.0 ne fonctionnait que sur Apple Silicon.
