@@ -7,6 +7,7 @@ import { LandingWhy } from '../components/landing/LandingWhy';
 import { LandingRisks } from '../components/landing/LandingRisks';
 import { LandingFeatures } from '../components/landing/LandingFeatures';
 import { LandingOffline } from '../components/landing/LandingOffline';
+import { LandingDesktop } from '../components/landing/LandingDesktop';
 import { LandingBilingual } from '../components/landing/LandingBilingual';
 import { LandingAudiences } from '../components/landing/LandingAudiences';
 import { LandingPrivacy } from '../components/landing/LandingPrivacy';
@@ -133,6 +134,9 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({
 
       {/* 6. Section 5 — FONCTIONNEMENT HORS-LIGNE & PWA */}
       <LandingOffline t={t} onLaunchApp={handleLaunchApp} />
+
+      {/* Application de bureau : solution de secours sans téléphone */}
+      <LandingDesktop t={t} />
 
       {/* 7. Section 6 — APPLICATION BILINGUE (FR / EN & DOCTRINES) */}
       <LandingBilingual t={t} />

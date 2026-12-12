@@ -309,6 +309,20 @@ L'interface de **NRBCOR** a été conçue pour être immédiatement opérationne
 
 Solution de secours si la PWA ne peut pas être utilisée sur le téléphone : la même application, **100 % hors-ligne**, empaquetée avec Electron (dossier [`desktop/`](desktop/)). Les binaires sont attachés à chaque [release GitHub](https://github.com/nouhailler/NRBCOR/releases).
 
+**Installation en une commande** (dernière version, sans avertissement de sécurité) :
+
+```bash
+# Linux (Debian/Ubuntu : paquet .deb ; autres : AppImage) et macOS
+curl -fsSL https://nrbcor.swinux.ch/install.sh | sh
+```
+
+```powershell
+# Windows 10/11, dans PowerShell (pour l'utilisateur courant, sans droits administrateur)
+irm https://nrbcor.swinux.ch/install.ps1 | iex
+```
+
+Les scripts ([`public/install.sh`](public/install.sh), [`public/install.ps1`](public/install.ps1)) sont servis par Cloudflare Pages avec le site ; `NRBCOR_VERSION=1.2.2` force une version précise. Installation manuelle :
+
 | Système | Fichier | Installation |
 |---|---|---|
 | Debian / Ubuntu | `NRBCOR-<version>-linux-amd64.deb` | `sudo apt install ./NRBCOR-<version>-linux-amd64.deb`, puis « NRBCOR » dans le menu |

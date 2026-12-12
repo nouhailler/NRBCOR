@@ -31,8 +31,8 @@ await build({
     directories: { output: 'release', buildResources: 'resources' },
     files: ['main.cjs', 'resources/icon.png', 'package.json'],
     extraResources: [
-      // dist/ entier sauf les fichiers propres à Cloudflare Pages
-      { from: '../dist', to: 'web', filter: ['**/*', '!_redirects', '!404.html'] },
+      // dist/ entier sauf les fichiers propres à Cloudflare Pages et les scripts d'installation
+      { from: '../dist', to: 'web', filter: ['**/*', '!_redirects', '!404.html', '!install.sh', '!install.ps1'] },
     ],
     asar: true,
     linux: {

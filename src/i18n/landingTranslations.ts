@@ -13,6 +13,7 @@ export interface LandingTranslations {
     risks: string;
     features: string;
     offline: string;
+    desktop: string;
     gallery: string;
     launchApp: string;
     github: string;
@@ -84,6 +85,26 @@ export interface LandingTranslations {
       icon: string;
     }[];
     nuanceAlert: string;
+  };
+  desktop: {
+    kicker: string;
+    title: string;
+    intro: string;
+    unixLabel: string;
+    unixHint: string;
+    windowsLabel: string;
+    windowsHint: string;
+    copy: string;
+    copied: string;
+    manualTitle: string;
+    downloads: {
+      os: string;
+      file: string;
+      icon: string;
+    }[];
+    downloadBtn: string;
+    unsignedNote: string;
+    dataNote: string;
   };
   bilingual: {
     kicker: string;
@@ -169,6 +190,7 @@ export const LANDING_FR: LandingTranslations = {
     risks: 'Risques NRBC',
     features: 'Fonctionnalités',
     offline: 'Hors-Ligne',
+    desktop: 'Ordinateur',
     gallery: 'Aperçus',
     launchApp: 'Découvrir l\'application',
     github: 'Dépôt GitHub'
@@ -386,6 +408,27 @@ export const LANDING_FR: LandingTranslations = {
     ],
     nuanceAlert: 'Transparence opérationnelle : L’intégralité des guides, protocoles, quiz, cartes de périmètres et outils de calcul fonctionne sans aucun réseau. Seules la synchronisation en direct des dossiers municipaux Géorisques et la consultation des liens externes officiels nécessitent un accès Internet actif.'
   },
+  desktop: {
+    kicker: 'SOLUTION DE SECOURS',
+    title: 'NRBCOR sur votre ordinateur, même sans téléphone',
+    intro: 'Téléphone en panne, perdu ou déchargé ? Installez la même application sur un ordinateur Linux, Windows ou macOS. Elle fonctionne 100 % hors-ligne, sans navigateur et sans compte.',
+    unixLabel: 'Linux et macOS — dans un terminal',
+    unixHint: 'Détecte le système, télécharge la dernière version et l’installe (paquet .deb sur Debian/Ubuntu, AppImage sur les autres Linux, NRBCOR.app sur macOS).',
+    windowsLabel: 'Windows 10/11 — dans PowerShell',
+    windowsHint: 'Télécharge et installe la dernière version pour l’utilisateur courant, sans droits administrateur.',
+    copy: 'Copier',
+    copied: 'Copié !',
+    manualTitle: 'Ou téléchargez le fichier d’installation',
+    downloads: [
+      { os: 'Debian / Ubuntu', file: '.deb — sudo apt install ./NRBCOR-*.deb', icon: 'terminal' },
+      { os: 'Autres Linux', file: 'AppImage — rendre exécutable puis lancer', icon: 'deployed_code' },
+      { os: 'Windows 10/11', file: 'Installeur .exe (64 bits)', icon: 'desktop_windows' },
+      { os: 'macOS 12+', file: '.dmg universel (Intel et Apple Silicon)', icon: 'laptop_mac' }
+    ],
+    downloadBtn: 'Voir les fichiers de la dernière version',
+    unsignedNote: 'Les fichiers téléchargés à la main ne sont pas signés par un éditeur : Windows affiche « Windows a protégé votre ordinateur » (Informations complémentaires → Exécuter quand même) et macOS demande d’autoriser l’ouverture (Réglages Système → Confidentialité et sécurité → Ouvrir quand même). Les commandes ci-dessus évitent ces avertissements.',
+    dataNote: 'Vos données (kit 72h, plan familial…) restent sur chaque appareil et ne sont pas synchronisées : utilisez l’export/import JSON pour les transférer du téléphone vers l’ordinateur.'
+  },
   bilingual: {
     kicker: 'ACCESSIBILITÉ INTERNATIONALE',
     title: 'Une application intégralement bilingue (Français & English)',
@@ -568,6 +611,7 @@ export const LANDING_EN: LandingTranslations = {
     risks: 'CBRN Hazards',
     features: 'Features',
     offline: 'Offline Ready',
+    desktop: 'Desktop',
     gallery: 'Previews',
     launchApp: 'Launch Application',
     github: 'GitHub Repo'
@@ -784,6 +828,27 @@ export const LANDING_EN: LandingTranslations = {
       }
     ],
     nuanceAlert: 'Operational transparency: All emergency guides, protocols, drills, perimeters maps, and survival calculators function with zero network access. Only real-time Géorisques territorial queries and outbound links to government sites require an active Internet connection.'
+  },
+  desktop: {
+    kicker: 'BACKUP SOLUTION',
+    title: 'NRBCOR on your computer, even without a phone',
+    intro: 'Phone broken, lost or out of battery? Install the very same application on a Linux, Windows or macOS computer. It runs 100% offline, with no browser and no account.',
+    unixLabel: 'Linux and macOS — in a terminal',
+    unixHint: 'Detects your system, downloads the latest version and installs it (.deb package on Debian/Ubuntu, AppImage on other Linux distributions, NRBCOR.app on macOS).',
+    windowsLabel: 'Windows 10/11 — in PowerShell',
+    windowsHint: 'Downloads and installs the latest version for the current user, no administrator rights needed.',
+    copy: 'Copy',
+    copied: 'Copied!',
+    manualTitle: 'Or download the installer yourself',
+    downloads: [
+      { os: 'Debian / Ubuntu', file: '.deb — sudo apt install ./NRBCOR-*.deb', icon: 'terminal' },
+      { os: 'Other Linux', file: 'AppImage — make executable, then run', icon: 'deployed_code' },
+      { os: 'Windows 10/11', file: '.exe installer (64-bit)', icon: 'desktop_windows' },
+      { os: 'macOS 12+', file: 'Universal .dmg (Intel and Apple Silicon)', icon: 'laptop_mac' }
+    ],
+    downloadBtn: 'See the latest release files',
+    unsignedNote: 'Manually downloaded files are not signed by a publisher: Windows shows “Windows protected your PC” (More info → Run anyway) and macOS asks you to allow opening it (System Settings → Privacy & Security → Open Anyway). The commands above avoid these warnings.',
+    dataNote: 'Your data (72h kit, family plan…) stays on each device and is not synchronised: use the JSON export/import to move it from your phone to your computer.'
   },
   bilingual: {
     kicker: 'CROSS-BORDER ACCESSIBILITY',

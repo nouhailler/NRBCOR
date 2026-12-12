@@ -65,6 +65,12 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
             {t.nav.offline}
           </a>
           <a
+            href="#desktop"
+            className="hover:text-white transition-colors whitespace-nowrap shrink-0 hover:underline underline-offset-4"
+          >
+            {t.nav.desktop}
+          </a>
+          <a
             href="#gallery"
             className="hover:text-white transition-colors whitespace-nowrap shrink-0 hover:underline underline-offset-4"
           >

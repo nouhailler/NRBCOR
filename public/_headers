@@ -38,6 +38,16 @@
 /sw-register.js
   Cache-Control: no-cache
 
+# Scripts d'installation de l'application de bureau (curl … | sh, irm … | iex) :
+# texte UTF-8 explicite (accents corrects sous PowerShell 5.1) et toujours revalidés.
+/install.sh
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: no-cache
+
+/install.ps1
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: no-cache
+
 /manifest.webmanifest
   Content-Type: application/manifest+json
   Cache-Control: no-cache

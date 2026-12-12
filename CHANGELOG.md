@@ -6,6 +6,13 @@ Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/)
 
 ---
 
+## [Non publié] - Installation desktop depuis la landing page
+
+- Landing page : nouvelle section « Ordinateur » (`#desktop`, `LandingDesktop.tsx`, FR/EN) avec les commandes d'installation à copier et les liens vers la dernière release.
+- `public/install.sh` (`curl -fsSL https://nrbcor.swinux.ch/install.sh | sh`) : détecte Linux/macOS (et Windows sous Git Bash), télécharge le binaire de la dernière release et l'installe (.deb via apt, AppImage dans `~/.local/bin`, NRBCOR.app dans Applications).
+- `public/install.ps1` (`irm https://nrbcor.swinux.ch/install.ps1 | iex`) : installation silencieuse sous Windows, sans droits administrateur.
+- Ces scripts sont exclus des binaires desktop et servis en texte UTF-8 non mis en cache (`public/_headers`).
+
 ## [1.2.2] - 2026-12-12
 
 - L'interface affiche la version réelle de l'application (`APP_VERSION`) au lieu de « 1.2.0 » écrit en dur.
