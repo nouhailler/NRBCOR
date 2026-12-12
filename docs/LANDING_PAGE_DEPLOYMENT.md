@@ -11,6 +11,7 @@ Ce document fournit les instructions pas-à-pas pour déployer la **Landing Page
 - **Internationalisation :** Français (par défaut) et Anglais (parité 100%).
 - **SEO & Partage :** Métadonnées complètes, OpenGraph, Twitter Cards, Schema.org JSON-LD (`WebApplication`), `sitemap.xml`, `robots.txt`.
 - **Section « Ordinateur » (`#desktop`) :** installation de l'application de bureau (solution de secours sans téléphone) en une commande, `curl -fsSL https://nrbcor.swinux.ch/install.sh | sh` (Linux, macOS) ou `irm https://nrbcor.swinux.ch/install.ps1 | iex` (Windows), plus des liens vers la dernière release GitHub. Les scripts sont dans `public/` et donc publiés avec le site.
+- **Section « Tutoriel » (`#tutorial`, `LandingVideo.tsx`) :** vidéo YouTube du tutoriel, chargée seulement au clic du visiteur depuis `www.youtube-nocookie.com` (seul domaine autorisé par `frame-src` dans `_headers`) ; lien « Regarder sur YouTube » en secours.
 - **Fichiers de routage préconfigurés dans `/public` :**
   - `_redirects` : Redirection automatique des alias `/landing` et `/presentation` vers `landing.html`.
   - `_headers` : En-têtes HTTP de sécurité (CSP, X-Content-Type-Options, Permissions-Policy) et mise en cache des assets statiques.

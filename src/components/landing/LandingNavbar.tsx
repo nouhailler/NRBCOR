@@ -47,6 +47,12 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
             {t.nav.why}
           </a>
           <a
+            href="#tutorial"
+            className="hover:text-white transition-colors whitespace-nowrap shrink-0 hover:underline underline-offset-4"
+          >
+            {t.nav.video}
+          </a>
+          <a
             href="#risks"
             className="hover:text-white transition-colors whitespace-nowrap shrink-0 hover:underline underline-offset-4"
           >

@@ -44,6 +44,11 @@ export const LandingFooter: React.FC<LandingFooterProps> = ({ t, onLaunchApp }) 
                 </a>
               </li>
               <li>
+                <a href="#tutorial" className="hover:text-white transition-colors">
+                  {t.nav.video}
+                </a>
+              </li>
+              <li>
                 <a href="#risks" className="hover:text-white transition-colors">
                   {t.nav.risks}
                 </a>

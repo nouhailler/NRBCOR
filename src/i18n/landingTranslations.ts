@@ -13,6 +13,7 @@ export interface LandingTranslations {
     risks: string;
     features: string;
     offline: string;
+    video: string;
     desktop: string;
     gallery: string;
     launchApp: string;
@@ -85,6 +86,15 @@ export interface LandingTranslations {
       icon: string;
     }[];
     nuanceAlert: string;
+  };
+  video: {
+    kicker: string;
+    title: string;
+    intro: string;
+    play: string;
+    consent: string;
+    iframeTitle: string;
+    openOnYoutube: string;
   };
   desktop: {
     kicker: string;
@@ -190,6 +200,7 @@ export const LANDING_FR: LandingTranslations = {
     risks: 'Risques NRBC',
     features: 'Fonctionnalités',
     offline: 'Hors-Ligne',
+    video: 'Tutoriel',
     desktop: 'Ordinateur',
     gallery: 'Aperçus',
     launchApp: 'Découvrir l\'application',
@@ -408,6 +419,15 @@ export const LANDING_FR: LandingTranslations = {
     ],
     nuanceAlert: 'Transparence opérationnelle : L’intégralité des guides, protocoles, quiz, cartes de périmètres et outils de calcul fonctionne sans aucun réseau. Seules la synchronisation en direct des dossiers municipaux Géorisques et la consultation des liens externes officiels nécessitent un accès Internet actif.'
   },
+  video: {
+    kicker: 'TUTORIEL VIDÉO',
+    title: 'Prendre en main NRBCOR en quelques minutes',
+    intro: 'Une visite guidée de l’application : installation, modules principaux et bons réflexes pour l’utiliser au quotidien comme en situation d’urgence.',
+    play: 'Lancer la vidéo',
+    consent: 'La vidéo est hébergée sur YouTube : elle ne se charge qu’après votre clic (mode sans cookie youtube-nocookie.com).',
+    iframeTitle: 'Tutoriel vidéo NRBCOR',
+    openOnYoutube: 'Regarder sur YouTube'
+  },
   desktop: {
     kicker: 'SOLUTION DE SECOURS',
     title: 'NRBCOR sur votre ordinateur, même sans téléphone',
@@ -611,6 +631,7 @@ export const LANDING_EN: LandingTranslations = {
     risks: 'CBRN Hazards',
     features: 'Features',
     offline: 'Offline Ready',
+    video: 'Tutorial',
     desktop: 'Desktop',
     gallery: 'Previews',
     launchApp: 'Launch Application',
@@ -828,6 +849,15 @@ export const LANDING_EN: LandingTranslations = {
       }
     ],
     nuanceAlert: 'Operational transparency: All emergency guides, protocols, drills, perimeters maps, and survival calculators function with zero network access. Only real-time Géorisques territorial queries and outbound links to government sites require an active Internet connection.'
+  },
+  video: {
+    kicker: 'VIDEO TUTORIAL',
+    title: 'Get started with NRBCOR in a few minutes',
+    intro: 'A guided tour of the application: installation, main modules and the right habits for everyday use as well as emergencies.',
+    play: 'Play the video',
+    consent: 'The video is hosted on YouTube and only loads after you click (privacy-enhanced youtube-nocookie.com mode).',
+    iframeTitle: 'NRBCOR video tutorial',
+    openOnYoutube: 'Watch on YouTube'
   },
   desktop: {
     kicker: 'BACKUP SOLUTION',

@@ -3,6 +3,7 @@ import { LANDING_FR, LANDING_EN } from '../i18n/landingTranslations';
 import { LANDING_CONFIG } from '../config/landingConfig';
 import { LandingNavbar } from '../components/landing/LandingNavbar';
 import { LandingHero } from '../components/landing/LandingHero';
+import { LandingVideo } from '../components/landing/LandingVideo';
 import { LandingWhy } from '../components/landing/LandingWhy';
 import { LandingRisks } from '../components/landing/LandingRisks';
 import { LandingFeatures } from '../components/landing/LandingFeatures';
@@ -125,6 +126,9 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({
 
       {/* 3. Section 2 — POURQUOI NRBCOR */}
       <LandingWhy t={t} />
+
+      {/* Tutoriel vidéo (YouTube chargé au clic) */}
+      <LandingVideo t={t} />
 
       {/* 4. Section 3 — LES QUATRE GRANDES FAMILLES DE RISQUES */}
       <LandingRisks t={t} onLaunchApp={handleLaunchApp} />

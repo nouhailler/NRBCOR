@@ -6,6 +6,12 @@ Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/)
 
 ---
 
+## [Non publié] - Tutoriel vidéo sur la landing page
+
+- Landing page : nouvelle section « Tutoriel » (`#tutorial`, `LandingVideo.tsx`, FR/EN) avec la vidéo YouTube du tutoriel, liens dans la barre de navigation et le pied de page.
+- La vidéo n'est chargée qu'au clic, depuis `www.youtube-nocookie.com` : aucune requête vers Google à l'ouverture de la page.
+- `public/_headers` : `frame-src https://www.youtube-nocookie.com` ajouté à la CSP.
+
 ## [1.2.3] - 2026-12-12 — Installation desktop en une commande
 
 - Landing page : nouvelle section « Ordinateur » (`#desktop`, `LandingDesktop.tsx`, FR/EN) avec les commandes d'installation à copier et les liens vers la dernière release.
