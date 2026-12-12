@@ -6,6 +6,10 @@ Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/)
 
 ---
 
+## [1.2.1] - 2026-12-12
+
+- Application de bureau : le `.dmg` macOS est désormais universel (Intel + Apple Silicon). Celui de la v1.2.0 ne fonctionnait que sur Apple Silicon.
+
 ## [Non publié] - Application de bureau (Debian, Windows, macOS)
 
 - `desktop/` : enveloppe Electron de la PWA, solution de secours hors-ligne si le téléphone ne fonctionne pas. `dist/` est embarqué et servi par le schéma privilégié `app://nrbcor/` (Service Worker, IndexedDB et caméra comme dans le navigateur, CSP reprise de `public/_headers`, liens externes ouverts dans le navigateur du système, caches du Service Worker vidés après mise à jour).
