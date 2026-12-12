@@ -6,6 +6,12 @@ Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/)
 
 ---
 
+## [Non publié] - Application de bureau (Debian, Windows, macOS)
+
+- `desktop/` : enveloppe Electron de la PWA, solution de secours hors-ligne si le téléphone ne fonctionne pas. `dist/` est embarqué et servi par le schéma privilégié `app://nrbcor/` (Service Worker, IndexedDB et caméra comme dans le navigateur, CSP reprise de `public/_headers`, liens externes ouverts dans le navigateur du système, caches du Service Worker vidés après mise à jour).
+- `.github/workflows/desktop-release.yml` : sur un tag `v*`, construit `.deb` + AppImage, installeur `.exe` (NSIS) et `.dmg` universel, puis les attache à la release GitHub. Build sans publication sur les PR touchant `desktop/`.
+- Binaires non signés (avertissements SmartScreen / Gatekeeper) : procédure d'installation dans le README.
+
 ## [Non publié] - Préparation du déploiement Cloudflare Pages
 
 - `wrangler.toml` (projet `nrbcor`, sortie `./dist`), scripts `npm run cf:dev` et `npm run cf:deploy`, `wrangler` en dépendance de développement.
