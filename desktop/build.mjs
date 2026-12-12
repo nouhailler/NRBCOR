@@ -2,7 +2,7 @@
 // Prérequis : `npm run build` à la racine (dist/ à jour).
 // Usage : node build.mjs            → cibles de la plateforme courante
 // La version vient du package.json racine (source unique de vérité).
-import { build, Platform } from 'electron-builder';
+import { Arch, build, Platform } from 'electron-builder';
 import { existsSync, readFileSync } from 'node:fs';
 
 const root = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
@@ -15,7 +15,8 @@ if (!existsSync(new URL('../dist/index.html', import.meta.url))) {
 const targets = {
   linux: Platform.LINUX.createTarget(['deb', 'AppImage']),
   win32: Platform.WINDOWS.createTarget(['nsis']),
-  darwin: Platform.MAC.createTarget(['dmg']),
+  // .dmg universel (Intel + Apple Silicon) : sans arch explicite, seule l'arch de l'hôte serait construite.
+  darwin: Platform.MAC.createTarget(['dmg'], Arch.universal),
 }[process.platform];
 
 await build({
@@ -46,7 +47,6 @@ await build({
     mac: {
       icon: 'resources/icon.png',
       category: 'public.app-category.education',
-      target: [{ target: 'dmg', arch: ['universal'] }],
       // Pas de certificat Apple : signature ad hoc (indispensable sur Apple Silicon).
       identity: '-',
       hardenedRuntime: false,
