@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { APP_VERSION } from '../constants/appInfo';
 import { SECURITY_CORPUS_ITEMS, ValidationLevel, VerificationStatus, SecurityCorpusItem } from '../data/securityCorpus';
 
 interface TracabiliteViewProps {
@@ -53,7 +54,7 @@ export const TracabiliteView: React.FC<TracabiliteViewProps> = ({ onBack }) => {
   const handleDownloadProof = () => {
     const certificate = {
       application: "NRBCOR Protection Civile & Sécurité NRBC",
-      version_applet: "1.2.0 PWA",
+      version_applet: APP_VERSION,
       corpus_version: "2.4.1",
       audit_date: new Date().toISOString(),
       statut_global: "TRAÇABILITÉ_CERTIFIÉE_INTERMINISTÉRIELLE",

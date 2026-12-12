@@ -3,6 +3,7 @@ import { TabType, SubScreen } from '../types';
 import { NuclearPowerIcon } from './icons/NuclearPowerIcon';
 import { useTranslation } from '../i18n/I18nContext';
 import { LanguageSwitcher } from './LanguageSwitcher';
+import { APP_VERSION } from '../constants/appInfo';
 
 interface HamburgerMenuProps {
   isOpen: boolean;
@@ -461,7 +462,7 @@ export const HamburgerMenu: React.FC<HamburgerMenuProps> = ({
 
         {/* Footer Drawer */}
         <div className="p-3 bg-card border-t border-line-strong flex items-center justify-between text-[11px] font-label text-ink-muted">
-          <span>NRBCOR v1.2.0 PWA</span>
+          <span>NRBCOR v{APP_VERSION}</span>
           <span className="text-ok-ink font-bold">
             {language === 'fr' ? '13 Octobre 2026' : 'October 13, 2026'}
           </span>

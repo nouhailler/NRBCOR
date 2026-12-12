@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { updateService, SystemUpdateStatus } from '../services/updateService';
 import { Tooltip } from '../components/Tooltip';
+import { APP_VERSION, APP_VERSION_NUMBER } from '../constants/appInfo';
 import { runOfflinePreparationAudit, OfflineAuditResult } from '../services/storage/offlineAuditService';
 
 interface SystemSettingsViewProps {
@@ -92,7 +93,7 @@ export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({
           </span>
         </div>
         <span className="font-label text-[10px] bg-ok-soft text-ok-ink px-2 py-0.5 rounded font-bold uppercase">
-          PWA V1.2.0
+          PWA V{APP_VERSION_NUMBER}
         </span>
       </div>
 
@@ -367,7 +368,7 @@ export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({
             <span className="text-[15px] font-bold text-ink font-label">
               {status.releaseDate}
             </span>
-            <span className="text-[10px] text-ok-ink font-bold">Version v1.2.0 PWA Stable</span>
+            <span className="text-[10px] text-ok-ink font-bold">Version v{APP_VERSION} Stable</span>
           </div>
 
           <div className="p-3 bg-subtle rounded-lg border border-line flex flex-col gap-0.5">

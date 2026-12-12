@@ -4,6 +4,8 @@
  * d'une nouvelle version sans chaînes figées en dur.
  */
 
+import { APP_VERSION } from '../constants/appInfo';
+
 export interface SystemUpdateStatus {
   appVersion: string;
   releaseDate: string;
@@ -14,7 +16,7 @@ export interface SystemUpdateStatus {
 }
 
 const STORAGE_KEY_LAST_CHECK = 'nrbcor_last_update_check';
-const INITIAL_APP_VERSION = typeof __APP_VERSION__ !== 'undefined' ? `v${__APP_VERSION__} PWA` : 'v1.2.0 PWA';
+const INITIAL_APP_VERSION = `v${APP_VERSION}`;
 const INITIAL_RELEASE_DATE = typeof __BUILD_DATE__ !== 'undefined' ? __BUILD_DATE__ : '17 Octobre 2026';
 
 class UpdateService {

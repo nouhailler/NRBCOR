@@ -3,6 +3,7 @@ import { AppSettings, StorageDiagnostics } from '../services/storage/StorageRepo
 import { storageService, DEFAULT_SETTINGS } from '../services/storage/IndexedDbStorage';
 import { useTranslation } from '../i18n/I18nContext';
 import { LanguageSwitcher } from '../components/LanguageSwitcher';
+import { APP_VERSION_NUMBER } from '../constants/appInfo';
 
 interface SettingsViewProps {
   onBack: () => void;
@@ -644,7 +645,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         </div>
 
         <div className="pt-2 border-t border-white/10 flex items-center justify-between text-[11px] text-brand-bright font-label">
-          <span>PWA Version : 1.2.0 (2026)</span>
+          <span>PWA Version : {APP_VERSION_NUMBER} (2026)</span>
           <span>Corpus Doctrinal : v2.4</span>
         </div>
 
