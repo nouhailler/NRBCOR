@@ -9,6 +9,7 @@ import {
 } from './StorageRepository';
 import { KitItem, SpecificNeedsConfig } from '../../types';
 import { INITIAL_KIT_ITEMS } from '../../data/kitData';
+import { APP_VERSION } from '../../constants/appInfo';
 import {
   INITIAL_MEMBERS,
   OUT_OF_ZONE_CONTACT,
@@ -685,7 +686,7 @@ class IndexedDbStorageService implements StorageRepository {
 
     return {
       format: 'NRBCOR_BACKUP_V2',
-      versionApplication: '1.2.0 PWA',
+      versionApplication: APP_VERSION,
       exportedAt: nowIso,
       exportedAtFormatted: new Date().toLocaleString('fr-FR'),
       storageEngine: 'IndexedDB+DualMirror',

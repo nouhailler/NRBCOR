@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Tooltip } from './Tooltip';
+import { APP_VERSION } from '../constants/appInfo';
 
 interface OnboardingModalProps {
   isOpen: boolean;
@@ -63,7 +64,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
             <div className="flex items-center gap-2">
               <img src="/logo.svg" alt="NRBCOR Logo" className="h-7 w-auto invert" />
               <span className="font-label text-[11px] font-bold tracking-wider uppercase text-ok-bright">
-                V1.2.0 PWA
+                V{APP_VERSION}
               </span>
             </div>
             <span className="font-label text-[10px] bg-ok-soft text-ok-ink px-2 py-0.5 rounded font-bold uppercase">
