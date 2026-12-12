@@ -12,6 +12,7 @@ Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/)
 - `public/install.sh` (`curl -fsSL https://nrbcor.swinux.ch/install.sh | sh`) : détecte Linux/macOS (et Windows sous Git Bash), télécharge le binaire de la dernière release et l'installe (.deb via apt, AppImage dans `~/.local/bin`, NRBCOR.app dans Applications).
 - `public/install.ps1` (`irm https://nrbcor.swinux.ch/install.ps1 | iex`) : installation silencieuse sous Windows, sans droits administrateur.
 - Ces scripts sont exclus des binaires desktop et servis en texte UTF-8 non mis en cache (`public/_headers`).
+- Documentation : commandes d'installation ajoutées au guide d'installation de l'application (`InstallGuideModal`, FR/EN), à `docs/DEPLOIEMENT_CLOUDFLARE.md`, `docs/LANDING_PAGE_DEPLOYMENT.md` et à la checklist de recette (`docs/TESTING_CHECKLIST.md`, section 7).
 
 ## [1.2.2] - 2026-12-12
 

@@ -150,6 +150,42 @@ export const InstallGuideModal: React.FC<InstallGuideModalProps> = ({
               )}
             </p>
           </div>
+
+          {/* Application de bureau (Electron) : solution de secours sans navigateur ni téléphone */}
+          <div className="p-3.5 bg-canvas rounded-xl border border-line flex flex-col gap-2">
+            <div className="flex items-center gap-2 text-ink font-bold">
+              <span className="material-symbols-outlined text-ink text-[20px]">terminal</span>
+              <span>{isEn ? 'Desktop app (backup without a phone):' : 'Application de bureau (secours sans téléphone) :'}</span>
+            </div>
+            <p className="text-[12px] text-ink-muted leading-snug">
+              {isEn
+                ? 'Installs NRBCOR as a standalone program, 100% offline. Linux and macOS, in a terminal:'
+                : 'Installe NRBCOR comme un logiciel à part entière, 100 % hors-ligne. Linux et macOS, dans un terminal :'}
+            </p>
+            <code className="block px-3 py-2 rounded-lg bg-navy text-ok-bright font-mono text-[11px] break-all select-all">
+              curl -fsSL https://nrbcor.swinux.ch/install.sh | sh
+            </code>
+            <p className="text-[12px] text-ink-muted leading-snug">
+              {isEn ? 'Windows 10/11, in PowerShell:' : 'Windows 10/11, dans PowerShell :'}
+            </p>
+            <code className="block px-3 py-2 rounded-lg bg-navy text-ok-bright font-mono text-[11px] break-all select-all">
+              irm https://nrbcor.swinux.ch/install.ps1 | iex
+            </code>
+            <p className="text-[12px] text-ink-muted leading-snug">
+              {isEn ? 'Or download the installer from ' : "Ou téléchargez l'installeur sur "}
+              <a
+                href="https://github.com/nouhailler/NRBCOR/releases/latest"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-brand-ink font-semibold underline underline-offset-2"
+              >
+                {isEn ? 'the latest GitHub release' : 'la dernière release GitHub'}
+              </a>
+              {isEn
+                ? '. Data is not synchronised with your phone: use the JSON export/import.'
+                : ". Les données ne sont pas synchronisées avec le téléphone : utilisez l'export/import JSON."}
+            </p>
+          </div>
         </div>
 
         {/* Footer modal */}

@@ -99,7 +99,18 @@ Ce protocole de test permet d'auditer l'intégrité fonctionnelle, ergonomique e
 
 ---
 
-## 7. Commandes de Validation Automatisées (CI)
+## 7. Tests de l'Application de Bureau & Installation en une Commande (P1)
+
+- [ ] **Scripts publiés :** `curl -sI https://nrbcor.swinux.ch/install.sh` et `…/install.ps1` renvoient `200` et `Content-Type: text/plain; charset=utf-8`.
+- [ ] **Debian / Ubuntu :** `curl -fsSL https://nrbcor.swinux.ch/install.sh | sh` installe le `.deb` de la dernière release ; « NRBCOR » apparaît dans le menu et s'ouvre hors-ligne.
+- [ ] **Autre Linux :** le même script place l'AppImage dans `~/.local/bin/nrbcor` et crée `~/.local/share/applications/nrbcor.desktop`.
+- [ ] **macOS (Intel et Apple Silicon) :** le script copie `NRBCOR.app` dans `/Applications` (ou `~/Applications`) et l'application s'ouvre sans blocage Gatekeeper.
+- [ ] **Windows 10/11 :** `irm https://nrbcor.swinux.ch/install.ps1 | iex` installe l'application sans droits administrateur ; « NRBCOR » apparaît dans le menu Démarrer.
+- [ ] **Version précise :** `NRBCOR_VERSION=1.2.2` (ou `$env:NRBCOR_VERSION`) installe cette version plutôt que la dernière.
+
+---
+
+## 8. Commandes de Validation Automatisées (CI)
 
 ```bash
 # Vérification du typage strict
