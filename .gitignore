@@ -14,3 +14,7 @@ video/cache/
 video/recordings/
 video/build/
 video/output/
+
+# npm est le seul gestionnaire de paquets
+bun.lock
+bun.lockb
