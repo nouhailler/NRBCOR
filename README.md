@@ -305,6 +305,27 @@ L'interface de **NRBCOR** a été conçue pour être immédiatement opérationne
 
 ---
 
+## 🖥️ Application de Bureau (Debian, Windows, macOS)
+
+Solution de secours si la PWA ne peut pas être utilisée sur le téléphone : la même application, **100 % hors-ligne**, empaquetée avec Electron (dossier [`desktop/`](desktop/)). Les binaires sont attachés à chaque [release GitHub](https://github.com/nouhailler/NRBCOR/releases).
+
+| Système | Fichier | Installation |
+|---|---|---|
+| Debian / Ubuntu | `NRBCOR-<version>-linux-amd64.deb` | `sudo apt install ./NRBCOR-<version>-linux-amd64.deb`, puis « NRBCOR » dans le menu |
+| Autres Linux | `NRBCOR-<version>-linux-x86_64.AppImage` | `chmod +x NRBCOR-*.AppImage && ./NRBCOR-*.AppImage` |
+| Windows 10/11 | `NRBCOR-<version>-windows-setup-x64.exe` | Lancer l'installeur (sans droits administrateur) |
+| macOS 12+ (Intel & Apple Silicon) | `NRBCOR-<version>-macos-universal.dmg` | Glisser NRBCOR dans Applications |
+
+> ⚠️ **Binaires non signés** (pas de certificat éditeur) :
+> * **Windows** : SmartScreen affiche « Windows a protégé votre ordinateur » → *Informations complémentaires* → *Exécuter quand même*.
+> * **macOS** : Gatekeeper bloque le premier lancement → *Réglages Système → Confidentialité et sécurité → Ouvrir quand même* (ou `xattr -dr com.apple.quarantine /Applications/NRBCOR.app`).
+
+Les données (kit, plan familial…) restent locales à l'ordinateur et ne sont pas synchronisées avec le téléphone : utilisez l'export/import JSON pour les transférer. La géolocalisation automatique peut ne pas fonctionner sur ordinateur : saisissez la commune à la main.
+
+**Construire localement** (plateforme courante) : `npm run build` à la racine, puis `cd desktop && npm ci && npm run dist` (fichiers dans `desktop/release/`). **Publier** : pousser un tag `vX.Y.Z` égal à la version du `package.json` ; le workflow [`desktop-release.yml`](.github/workflows/desktop-release.yml) construit les trois plateformes et crée la release.
+
+---
+
 ## 💻 Installation et Commandes de Développement
 
 ```bash

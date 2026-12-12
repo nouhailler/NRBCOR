@@ -1,0 +1,21 @@
+{
+  "name": "nrbcor-desktop",
+  "productName": "NRBCOR",
+  "version": "1.2.0",
+  "description": "NRBCOR Protection Civile — application de bureau hors-ligne (enveloppe Electron de la PWA)",
+  "homepage": "https://github.com/nouhailler/NRBCOR",
+  "author": {
+    "name": "nouhailler",
+    "email": "nouhailler@users.noreply.github.com"
+  },
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "node build.mjs"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  }
+}

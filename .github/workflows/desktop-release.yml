@@ -1,0 +1,109 @@
+name: Binaires desktop (Debian, Windows, macOS)
+
+# - Tag `v*` (ex. v1.2.0) : construit les binaires et les attache à la release GitHub.
+# - PR touchant desktop/ ou ce workflow : construit les binaires (artefacts) sans publier.
+on:
+  push:
+    tags: ['v*']
+  pull_request:
+    paths:
+      - 'desktop/**'
+      - '.github/workflows/desktop-release.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    env:
+      # Pas de certificat : aucune recherche d'identité de signature dans le trousseau.
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            desktop/package-lock.json
+
+      - name: Vérifier que le tag correspond à la version du package.json
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if [ "v$VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "❌ Tag $GITHUB_REF_NAME ≠ version v$VERSION du package.json"
+            exit 1
+          fi
+
+      - name: Compiler la PWA (dist/)
+        run: |
+          npm ci
+          npm run build
+
+      - name: Empaqueter l'application desktop
+        working-directory: desktop
+        run: |
+          npm ci
+          npm run dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nrbcor-${{ runner.os }}
+          if-no-files-found: error
+          path: |
+            desktop/release/*.deb
+            desktop/release/*.AppImage
+            desktop/release/*.exe
+            desktop/release/*.dmg
+
+  release:
+    name: Publier la release GitHub
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: binaires
+          merge-multiple: true
+
+      - name: Créer la release et y attacher les binaires
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          ls -la binaires
+          cat > notes.md <<'EOF'
+          Application de bureau NRBCOR, **100 % hors-ligne** : solution de secours si la PWA ne peut pas être utilisée sur le téléphone. Contenu identique à la version web.
+
+          | Système | Fichier |
+          |---|---|
+          | Debian / Ubuntu | `NRBCOR-*-linux-amd64.deb` (`sudo apt install ./NRBCOR-*.deb`) |
+          | Autres Linux | `NRBCOR-*-linux-x86_64.AppImage` (`chmod +x` puis lancer) |
+          | Windows 10/11 | `NRBCOR-*-windows-setup-x64.exe` |
+          | macOS 12+ (Intel et Apple Silicon) | `NRBCOR-*-macos-universal.dmg` |
+
+          ⚠️ **Binaires non signés.** Windows SmartScreen affiche « Windows a protégé votre ordinateur » : *Informations complémentaires* → *Exécuter quand même*. macOS Gatekeeper bloque le premier lancement : *Réglages Système → Confidentialité et sécurité → Ouvrir quand même*, ou `xattr -dr com.apple.quarantine /Applications/NRBCOR.app`.
+
+          Détails : section « Application de bureau » du README.
+          EOF
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" binaires/* --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" binaires/* \
+              --title "NRBCOR $GITHUB_REF_NAME — application de bureau" \
+              --notes-file notes.md --verify-tag
+          fi

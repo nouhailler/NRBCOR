@@ -152,6 +152,16 @@ The **NRBCOR** user interface is engineered for instantaneous field clarity, hig
 
 ---
 
+## 🖥️ Desktop App (Debian, Windows, macOS)
+
+A fallback when the PWA cannot be used on a phone: the same app, **100% offline**, packaged with Electron ([`desktop/`](desktop/)). Binaries are attached to each [GitHub release](https://github.com/nouhailler/NRBCOR/releases): `.deb` and `.AppImage` (Linux), `-windows-setup-x64.exe` (Windows 10/11), `-macos-universal.dmg` (macOS 12+).
+
+> ⚠️ **Unsigned binaries.** Windows SmartScreen: *More info* → *Run anyway*. macOS Gatekeeper: *System Settings → Privacy & Security → Open Anyway* (or `xattr -dr com.apple.quarantine /Applications/NRBCOR.app`).
+
+Data stays on the computer (no sync with the phone; use JSON export/import). See the French README for build and release details.
+
+---
+
 ## 🛠️ Tech Stack & Architecture
 
 - **Frontend Core**: React 19, TypeScript strict mode, Vite 8
